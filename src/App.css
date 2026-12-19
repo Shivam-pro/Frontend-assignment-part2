@@ -1,0 +1,60 @@
+
+:root {
+  /* Light theme */
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --sidebar: #F9FAFE;
+
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --primary-light: #EEF2FF;
+
+  --foreground: #111827;
+  --secondary: #64748B;
+  --muted: #94A3B8;
+  --border: #E2E8F0;
+
+  /* Module colors */
+  --projects: #4F46E5;
+  --clients: #0D9488;
+  --finance: #16A34A;
+  --hiring: #F59E0B;
+  --sales: #EC4899;
+
+  /* Status colors */
+  --overdue: #DC2626;
+  --waiting-client: #D97706;
+  --waiting-us: #4F46E5;
+  --stalled: #64748B;
+
+  --radius: 8px;
+}
+
+[data-theme="dark"] {
+  /* Dark theme */
+  --background: #0B1120;
+  --surface: #111827;
+  --sidebar: #0F172A;
+
+  --primary: #818CF8;
+  --primary-hover: #A5B4FC;
+  --primary-light: #252B50;
+
+  --foreground: #F8FAFC;
+  --secondary: #CBD5E1;
+  --muted: #94A3B8;
+  --border: #273449;
+
+  /* Module colors */
+  --projects: #818CF8;
+  --clients: #2DD4BF;
+  --finance: #4ADE80;
+  --hiring: #FBBF24;
+  --sales: #F472B6;
+
+  /* Status colors */
+  --overdue: #F87171;
+  --waiting-client: #FBBF24;
+  --waiting-us: #818CF8;
+  --stalled: #94A3B8;
+}
