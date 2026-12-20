@@ -1,5 +1,5 @@
 // assets.js: all sample data for the Hub app, one named export per dataset.
-// Usage: import { clients, tasks } from "./assets.js";
+// Usage: import { clients, tasks } from "./assets.js"
 
 // App settings. "today" is fixed so overdue days never drift.
 export const meta = {
