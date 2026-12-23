@@ -20,7 +20,7 @@ export const StoreProvider = ({ children }) => {
     const at = (s) => new Date(s + "T00:00:00");
     const TODAY = at(meta.today);
     const daysBetween = (a, b) => Math.round((a - b) / DAY);
-    // const daysSince = (s) => daysBetween(TODAY, at(s));
+
     const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
     const inr = (n) => "₹" + n.toLocaleString("en-IN");
@@ -28,11 +28,6 @@ export const StoreProvider = ({ children }) => {
 
     const clientName = (id) => clients.find((c) => c.id === id)?.name ?? "Internal";
     const userName = (id) => users.find((u) => u.id === id)?.name ?? "Unassigned";
-
-    const dueText = (s) => {
-        const n = daysFromToday(s);
-        return n < 0 ? `Overdue by ${plural(-n, "day")}` : n === 0 ? "Due today" : `Due in ${plural(n, "day")}`;
-    };
 
     function getAttentionItems() {
         const items = [];
@@ -42,7 +37,10 @@ export const StoreProvider = ({ children }) => {
             const left = due ? daysBetween(due, TODAY) : null;
             const age = daysBetween(TODAY, at(t.requestedOn));
             let status, reason;
-            if (due && left < 0) { status = "overdue"; reason = `Overdue by ${plural(-left, "day")}`; }
+            if (due && left < 0) { 
+                status = "overdue"; 
+                reason = `Overdue by ${plural(-left, "day")}`; 
+            }
             else if (left === null || left <= 3) {
                 status = t.owner === "client" ? "waiting_client" : "waiting_us";
                 reason = t.owner === "client" ? `Requested ${plural(age, "day")} ago`
@@ -50,7 +48,7 @@ export const StoreProvider = ({ children }) => {
             } else return;
             items.push({
                 id: t.id, area: t.area, title: t.title, reason, clientId: t.clientId, status,
-                action: status === "waiting_client" ? "Nudge" : "Open", sort: left ?? 0,
+                action: status === "waiting_client" ? "Nudge" : "Open",
             });
         });
 
@@ -58,7 +56,7 @@ export const StoreProvider = ({ children }) => {
             const n = daysBetween(TODAY, at(i.dueDate));
             items.push({
                 id: i.id, area: "finance", title: `Invoice ${i.number}, ${inr(i.amount)}`, reason: `Unpaid for ${plural(n, "day")}`,
-                clientId: i.clientId, status: "waiting_client", action: "Send reminder", sort: -n
+                clientId: i.clientId, status: "waiting_client", action: "Send reminder"
             });
         });
 
@@ -66,7 +64,7 @@ export const StoreProvider = ({ children }) => {
             const role = roleOpenings.find((r) => r.id === c.roleId);
             items.push({
                 id: c.id, area: "hiring", title: `${role.title} candidate`, reason: `No reply for ${plural(daysBetween(TODAY, at(c.lastContact)), "day")}`,
-                clientId: role.clientId, status: "waiting_us", action: "Reply", sort: 0
+                clientId: role.clientId, status: "waiting_us", action: "Reply",
             });
         });
 
@@ -74,11 +72,11 @@ export const StoreProvider = ({ children }) => {
             const n = daysBetween(TODAY, at(d.lastActivity));
             items.push({
                 id: d.id, area: "sales", title: `${d.name}, ${inr(d.value)}`, reason: `No activity for ${plural(n, "day")}`,
-                clientId: d.clientId, status: "stalled", action: "Follow up", sort: -n
+                clientId: d.clientId, status: "stalled", action: "Follow up"
             });
         });
 
-        return items.sort((a, b) => RANK[a.status] - RANK[b.status] || a.sort - b.sort);
+        return items.sort((a, b) => RANK[a.status] - RANK[b.status]);
     }
 
     const countByStatus = (items) =>
@@ -91,7 +89,6 @@ export const StoreProvider = ({ children }) => {
     function getClientItems(clientId) {
         const out = { client: [], us: [] };
         const fmt = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
-        const NO_DATE = 9e15;
 
         tasks.filter((t) => t.clientId === clientId && t.status === "open").forEach((t) => {
             const due = t.dueDate ? at(t.dueDate) : null;
@@ -116,12 +113,12 @@ export const StoreProvider = ({ children }) => {
             if (role.clientId !== clientId) return;
             const last = at(c.lastContact)
             out[c.awaiting].push({
-                id: c.id, area: "hiring", title: `${role.title}: ${c.name}`, overdue: false, sort: NO_DATE,
+                id: c.id, area: "hiring", title: `${role.title}: ${c.name}`, overdue: false,
                 reason: fmt(last),
             });
         });
 
-        Object.values(out).forEach((list) => list.sort((a, b) => b.overdue - a.overdue || a.sort - b.sort));
+        Object.values(out).forEach((list) => list.sort((a, b) => b.overdue - a.overdue));
         return out;
     }
     function getLatestFromClients(limit = 3) {

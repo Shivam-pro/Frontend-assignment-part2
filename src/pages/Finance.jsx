@@ -36,7 +36,6 @@ const Finance = () => {
             <p className="mt-1 text-slate-400">{rows.length} invoices · {count("overdue")} overdue</p>
 
             <div className='grid gap-4 xl:grid-cols-[1fr_380px]'>
-                {/* Totals come first on a phone, and sit on the right on a wide screen */}
                 <div className="order-first xl:order-last">
                     <Box title="Summary">
                         <div className="flex items-center justify-between py-2">

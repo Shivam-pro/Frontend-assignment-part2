@@ -6,7 +6,6 @@ import { Link } from 'react-router-dom';
 
 const Sidebar = () => {
   const { role, page, setPage } = useContext(StoreContext);
-  const navigate = useNavigate()
 
   function displayIcon(app){
     if(app === "projects"){
